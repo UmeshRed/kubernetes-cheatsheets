@@ -1,303 +1,301 @@
-# Kubernetes Interview Questions — Part 1
+# Kubernetes Foundations
 
-A practical bank of 100 Kubernetes interview questions with short answers.
-
-## 1. What is Kubernetes?
+## 01. What is Kubernetes?
 Kubernetes is an open-source container orchestration platform that automates deployment, scaling, and management of containerized applications.
 
-## 2. Why was Kubernetes created?
-It was created to solve manual container management problems such as scaling, failover, service discovery, and rolling updates.
+## 02. Why was Kubernetes created?
+It was created to solve the operational complexity of running containers at scale across many machines.
 
-## 3. What problem does Kubernetes solve?
-It helps teams run containers reliably across clusters with self-healing, scheduling, load balancing, and declarative management.
+## 03. What problems does Kubernetes solve?
+It helps with scheduling, self-healing, service discovery, scaling, rolling updates, and resource management.
 
-## 4. What is a cluster?
-A Kubernetes cluster is a set of machines that run containerized applications, including a control plane and worker nodes.
+## 04. What is a Kubernetes cluster?
+A Kubernetes cluster is a set of machines that run containerized applications under one control plane.
 
-## 5. What is the control plane?
-The control plane manages the cluster and makes scheduling and lifecycle decisions for workloads.
+## 05. What are the two main node types in a cluster?
+The two main types are control plane nodes and worker nodes.
 
-## 6. What is a worker node?
-A worker node runs application Pods and the components needed to communicate with the control plane.
+## 06. What does the control plane do?
+It manages the cluster state, schedules workloads, stores configuration, and exposes the API.
 
-## 7. What is etcd?
-etcd is Kubernetes’ distributed key-value store used to keep cluster state.
+## 07. What does a worker node do?
+It runs the application Pods assigned by the scheduler.
 
-## 8. What is kube-apiserver?
-The API server exposes the Kubernetes API and is the front door for all cluster operations.
+## 08. What is etcd?
+etcd is the distributed key-value store that keeps the cluster state.
 
-## 9. What is kube-scheduler?
-The scheduler assigns Pods to nodes based on resource availability and constraints.
+## 09. What is the kube-apiserver?
+The kube-apiserver is the front door of the cluster and handles all API requests.
 
-## 10. What is kube-controller-manager?
-It runs controllers that reconcile desired and current cluster state.
+## 10. What is the kube-scheduler?
+It decides which worker node should run a newly created Pod.
 
-## 11. What is a Pod?
-A Pod is the smallest deployable unit in Kubernetes and usually contains one container or tightly related containers.
+## 11. What is the kube-controller-manager?
+It runs controllers that continuously reconcile the desired and actual cluster state.
 
-## 12. Why is a Pod not the same as a container?
-A Pod is a shared execution environment for one or more containers, including networking and storage.
+## 12. What is the cloud-controller-manager?
+It integrates Kubernetes with cloud provider features such as load balancers and node management.
 
-## 13. What is a Deployment?
-A Deployment manages stateless Pods and provides rolling updates and rollback.
+## 13. What is a Pod?
+A Pod is the smallest deployable unit in Kubernetes and usually contains one application container.
 
-## 14. Why use a Deployment?
-It keeps the desired number of replicas running and handles updates safely.
+## 14. Can a Pod contain multiple containers?
+Yes, if the containers are tightly coupled and need to share the same network and storage.
 
-## 15. What is a ReplicaSet?
-A ReplicaSet ensures that a specified number of Pod replicas are running.
+## 15. What do containers in the same Pod share?
+They share the same network namespace, IP address, and mounted volumes.
 
-## 16. How is a Deployment related to a ReplicaSet?
-A Deployment creates and manages ReplicaSets for rollout and rollback.
+## 16. What is a Deployment?
+A Deployment manages stateless application Pods and provides rolling updates and rollbacks.
 
-## 17. What is a StatefulSet?
-A StatefulSet manages stateful applications with stable network identity and ordered rollout.
+## 17. What is a ReplicaSet?
+A ReplicaSet ensures that the desired number of Pod replicas are running.
 
-## 18. What is a DaemonSet?
-A DaemonSet ensures one Pod runs on selected nodes, often for logging or monitoring agents.
+## 18. What is the relationship between Deployment and ReplicaSet?
+A Deployment creates and manages ReplicaSets during rollout.
 
-## 19. What is a Job?
-A Job runs a task to completion and is useful for one-time batch workloads.
+## 19. What is the difference between desired and current replicas?
+Desired replicas are the target count; current replicas are the number actually running.
 
-## 20. What is a CronJob?
-A CronJob runs Jobs on a schedule like a cron expression.
+## 20. What is a StatefulSet?
+A StatefulSet manages stateful applications that need stable identities and persistent storage.
 
-## 21. What is a Namespace?
-A Namespace is a logical partition inside a cluster used to organize and isolate resources.
+## 21. What is a DaemonSet?
+A DaemonSet ensures one Pod runs on each node, or on selected nodes.
 
-## 22. Why use namespaces?
-They help with multi-tenancy, access control, and resource organization.
+## 22. What is a Job?
+A Job runs a task to completion and ensures the Pod finishes successfully.
 
-## 23. What is a Service?
-A Service provides a stable network endpoint for a set of Pods.
+## 23. What is a CronJob?
+A CronJob runs Jobs on a scheduled time pattern.
 
-## 24. Why do Pods need Services?
-Pod IPs can change; a Service gives clients a stable way to reach them.
+## 24. What is a Namespace?
+A Namespace provides logical isolation inside a Kubernetes cluster.
 
-## 25. What is ClusterIP?
-ClusterIP exposes a Service only inside the cluster.
+## 25. Why use Namespaces?
+They help divide cluster resources between teams, environments, or applications.
 
-## 26. What is NodePort?
-NodePort exposes a Service on a port of every node.
+## 26. What is a Service?
+A Service exposes a stable network endpoint for a set of Pods.
 
-## 27. What is LoadBalancer?
-LoadBalancer exposes a Service through an external cloud load balancer.
+## 27. Why do Pods need Services?
+Pod IPs can change, so Services provide stable discovery and load balancing.
 
-## 28. What is a headless Service?
-A headless Service has no cluster IP and is often used for StatefulSets and direct Pod discovery.
+## 28. What is ClusterIP?
+It is the default Service type used for internal communication inside the cluster.
 
-## 29. What is a label?
-A label is a key-value pair used to organize and select Kubernetes objects.
+## 29. What is NodePort?
+It exposes a Service on a static port on every node.
 
-## 30. What is a selector?
-A selector matches resources based on labels.
+## 30. What is LoadBalancer?
+It exposes a Service through an external cloud load balancer.
 
-## 31. Why are labels important?
-They let controllers and Services find and manage the right resources.
+## 31. What is a label?
+A label is a key-value pair attached to Kubernetes objects for identification and grouping.
 
-## 32. What is a ConfigMap?
+## 32. What is a selector?
+A selector matches objects based on labels.
+
+## 33. Why are labels important?
+They let Services, Deployments, and policies target the right objects.
+
+## 34. What are annotations?
+Annotations store non-identifying metadata such as notes or tool-specific details.
+
+## 35. What is the difference between labels and annotations?
+Labels are for selection; annotations are for extra metadata.
+
+## 36. What is a label selector used for in Services?
+It chooses which Pods a Service should route traffic to.
+
+## 37. What is a label selector used for in Deployments?
+It tells the Deployment which Pods belong to it.
+
+## 38. What happens if a Deployment selector and Pod labels do not match?
+The Deployment cannot manage the Pods correctly.
+
+## 39. What is the difference between a Namespace and a label?
+A Namespace is a cluster object for isolation; a label is metadata on objects.
+
+## 40. What is a kubectl command?
+It is a command-line instruction used to manage Kubernetes resources.
+
+## 41. What does kubectl get do?
+It lists resources such as Pods, Services, Deployments, and Nodes.
+
+## 42. What does kubectl describe do?
+It shows detailed information about a resource, including events.
+
+## 43. What does kubectl apply do?
+It creates or updates resources declaratively from a manifest.
+
+## 44. What does kubectl delete do?
+It removes a resource from the cluster.
+
+## 45. What does kubectl logs do?
+It shows the logs of a container in a Pod.
+
+## 46. What does kubectl exec do?
+It runs a command inside a running container.
+
+## 47. What does kubectl port-forward do?
+It forwards local traffic to a Pod or Service for temporary debugging.
+
+## 48. What does kubectl rollout status do?
+It checks whether a rollout is progressing successfully.
+
+## 49. What does kubectl rollout undo do?
+It rolls a Deployment back to a previous version.
+
+## 50. What is declarative configuration?
+It means describing the desired state in YAML and letting Kubernetes reconcile it.
+
+## 51. What is imperative configuration?
+It means telling Kubernetes exactly what action to perform right now.
+
+## 52. What is the benefit of declarative manifests?
+They are easier to version, review, and repeat consistently.
+
+## 53. What is YAML used for in Kubernetes?
+YAML defines resource manifests such as Pods, Services, and Deployments.
+
+## 54. What is the API version in a manifest?
+It identifies which Kubernetes API group and version the object uses.
+
+## 55. What is kind in a manifest?
+It specifies the type of Kubernetes object, such as Pod or Service.
+
+## 56. What is metadata in a manifest?
+It holds identifying data such as name, namespace, labels, and annotations.
+
+## 57. What is spec in a manifest?
+It describes the desired state of the object.
+
+## 58. What is status in a Kubernetes object?
+It reflects the current observed state of the object.
+
+## 59. What is self-healing in Kubernetes?
+Kubernetes restarts or replaces unhealthy Pods automatically.
+
+## 60. What is rolling update?
+It is a strategy for updating application versions gradually with minimal downtime.
+
+## 61. What is rollback?
+It is the process of returning to a previous stable version.
+
+## 62. What is resource request?
+It is the minimum CPU or memory a container asks for.
+
+## 63. What is resource limit?
+It is the maximum CPU or memory a container can use.
+
+## 64. Why are resource requests important?
+They help the scheduler place Pods on nodes with enough capacity.
+
+## 65. Why are resource limits important?
+They help prevent one container from consuming too many resources.
+
+## 66. What happens if a container exceeds its memory limit?
+It can be killed by the kernel or runtime.
+
+## 67. What happens if a container exceeds its CPU limit?
+It is throttled and gets less CPU time.
+
+## 68. What is a node?
+A node is a machine that runs Pods in the Kubernetes cluster.
+
+## 69. What is a cluster IP address?
+It is an internal virtual IP assigned to a Service.
+
+## 70. What is DNS in Kubernetes?
+It provides service and pod name resolution inside the cluster.
+
+## 71. What is CoreDNS?
+CoreDNS is the DNS server typically used inside Kubernetes clusters.
+
+## 72. What is kube-proxy?
+It maintains network rules that enable Service routing to Pods.
+
+## 73. What is CNI?
+CNI is the Container Network Interface used to implement Pod networking.
+
+## 74. What is container runtime?
+It is the software that runs containers on a node.
+
+## 75. What is containerd?
+containerd is a common container runtime used by Kubernetes nodes.
+
+## 76. What is an imagePullPolicy?
+It controls when Kubernetes pulls a container image.
+
+## 77. What is a readiness probe?
+It checks whether a container is ready to receive traffic.
+
+## 78. What is a liveness probe?
+It checks whether a container is still healthy.
+
+## 79. What is a startup probe?
+It gives slow-starting containers more time before health checks begin.
+
+## 80. Why are probes useful?
+They help Kubernetes detect failure and route traffic safely.
+
+## 81. What is a ConfigMap?
 A ConfigMap stores non-sensitive configuration data.
 
-## 33. What is a Secret?
+## 82. What is a Secret?
 A Secret stores sensitive data such as passwords or tokens.
 
-## 34. How is a Secret different from a ConfigMap?
-Secrets are intended for sensitive values and are handled differently from plain configuration.
+## 83. How do you mount a ConfigMap?
+You can mount it as files or inject it as environment variables.
 
-## 35. What is a Volume?
-A Volume is storage attached to a Pod for sharing data between containers or persisting data during Pod lifetime.
+## 84. How do you use a Secret?
+You can mount it as files or inject it as environment variables.
 
-## 36. What is emptyDir?
-emptyDir is a temporary volume that lives as long as the Pod exists.
+## 85. What is a PersistentVolume?
+A PersistentVolume is cluster storage provisioned for workloads.
 
-## 37. What is hostPath?
-hostPath mounts a file or directory from the node into a Pod.
+## 86. What is a PersistentVolumeClaim?
+A PersistentVolumeClaim is a request for storage from a Pod.
 
-## 38. What is a PersistentVolume?
-A PersistentVolume is cluster storage provisioned for use by Pods.
+## 87. What is a StorageClass?
+It defines how storage is dynamically provisioned.
 
-## 39. What is a PersistentVolumeClaim?
-A PVC is a request for storage by a user or application.
+## 88. What is emptyDir?
+emptyDir is temporary storage that exists for the lifetime of a Pod.
 
-## 40. What is a StorageClass?
-A StorageClass defines storage provisioning parameters and dynamic provisioning behavior.
+## 89. What is hostPath?
+hostPath mounts a file or directory from the node into the Pod.
 
-## 41. What is RBAC?
-RBAC controls who can perform which actions on which resources.
+## 90. What is the danger of hostPath?
+It can create security and portability issues.
 
-## 42. What is a Role?
-A Role grants permissions within a Namespace.
+## 91. What is a ServiceAccount?
+It represents an identity for processes running in Pods.
 
-## 43. What is a ClusterRole?
-A ClusterRole grants permissions across the cluster.
+## 92. What is RBAC?
+RBAC controls who can do what in the cluster.
 
-## 44. What is a RoleBinding?
-A RoleBinding attaches a Role to users, groups, or ServiceAccounts in a Namespace.
+## 93. What is a Role?
+A Role grants permissions within a single Namespace.
 
-## 45. What is a ClusterRoleBinding?
-A ClusterRoleBinding attaches a ClusterRole at cluster scope.
+## 94. What is a ClusterRole?
+A ClusterRole grants permissions at cluster scope.
 
-## 46. What is a ServiceAccount?
-A ServiceAccount gives Pods an identity for API access.
+## 95. What is a RoleBinding?
+It grants a Role to a user, group, or ServiceAccount in a Namespace.
 
-## 47. What is a securityContext?
-securityContext defines security settings for a Pod or container, such as user ID and privilege level.
+## 96. What is a ClusterRoleBinding?
+It grants a ClusterRole at cluster scope.
 
-## 48. Why use runAsNonRoot?
-It helps prevent containers from running as root, improving security.
+## 97. What is a NetworkPolicy?
+It defines traffic rules for Pods.
 
-## 49. What is a liveness probe?
-A liveness probe checks whether a container is alive and should be restarted if unhealthy.
+## 98. What is the purpose of a NetworkPolicy?
+It restricts and controls Pod communication.
 
-## 50. What is a readiness probe?
-A readiness probe checks whether a container is ready to receive traffic.
+## 99. What is ingress traffic?
+Ingress traffic is incoming traffic to a Pod.
 
-## 51. What is a startup probe?
-A startup probe gives slow-starting containers extra time before liveness checks begin.
-
-## 52. What is a taint?
-A taint repels Pods from a node unless they tolerate it.
-
-## 53. What is a toleration?
-A toleration allows a Pod to be scheduled onto a tainted node.
-
-## 54. What is nodeSelector?
-nodeSelector places a Pod on a node that matches labels.
-
-## 55. What is nodeAffinity?
-nodeAffinity gives more flexible scheduling rules than nodeSelector.
-
-## 56. What is podAffinity?
-podAffinity tries to place Pods near other Pods with matching labels.
-
-## 57. What is podAntiAffinity?
-podAntiAffinity tries to keep matching Pods apart.
-
-## 58. What is a PriorityClass?
-A PriorityClass assigns scheduling priority to Pods.
-
-## 59. What is HPA?
-Horizontal Pod Autoscaler changes the number of Pod replicas based on metrics.
-
-## 60. What is VPA?
-Vertical Pod Autoscaler changes CPU and memory recommendations or requests.
-
-## 61. What is Cluster Autoscaler?
-Cluster Autoscaler adds or removes nodes when the cluster lacks capacity or has extra unused nodes.
-
-## 62. What is Karpenter?
-Karpenter is a node provisioning system that dynamically launches right-sized nodes for pending Pods.
-
-## 63. What is a NetworkPolicy?
-A NetworkPolicy controls traffic flow to and from Pods.
-
-## 64. What happens without a NetworkPolicy?
-Pods usually communicate freely unless the CNI plugin enforces policies.
-
-## 65. What is DNS in Kubernetes?
-DNS lets Pods resolve Services and other cluster names using a cluster DNS system.
-
-## 66. What is CoreDNS?
-CoreDNS is the default DNS server used in many Kubernetes clusters.
-
-## 67. What is kube-proxy?
-kube-proxy helps implement Service networking by routing traffic to Pod endpoints.
-
-## 68. What is a CNI plugin?
-A CNI plugin provides Pod networking for the cluster.
-
-## 69. What is a sidecar container?
-A sidecar is a helper container that runs alongside the main application container in the same Pod.
-
-## 70. What is an init container?
-An init container runs before app containers start and performs setup work.
-
-## 71. What is a rolling update?
-A rolling update gradually replaces old Pods with new ones.
-
-## 72. What is a rollback?
-A rollback returns a workload to a previous version after a bad release.
-
-## 73. What is a canary deployment?
-A canary deployment exposes a new version to a small part of traffic first.
-
-## 74. What is a blue-green deployment?
-Blue-green uses two environments and switches traffic from one to the other.
-
-## 75. What is a PodDisruptionBudget?
-A PDB limits how many Pods can be voluntarily disrupted at once.
-
-## 76. What is a finalizer?
-A finalizer blocks deletion until cleanup logic runs.
-
-## 77. What is a Helm chart?
-A Helm chart packages Kubernetes manifests for reusable deployment.
-
-## 78. What is the benefit of Helm?
-Helm makes packaging, versioning, and parameterizing manifests easier.
-
-## 79. What is Prometheus used for?
-Prometheus scrapes and stores metrics for monitoring and alerting.
-
-## 80. What is Grafana used for?
-Grafana visualizes metrics and dashboards.
-
-## 81. What is a ServiceMonitor?
-A ServiceMonitor tells Prometheus Operator how to discover and scrape a Service.
-
-## 82. What is a PodMonitor?
-A PodMonitor tells Prometheus Operator how to discover and scrape Pods directly.
-
-## 83. What is a PrometheusRule?
-A PrometheusRule defines recording and alerting rules.
-
-## 84. What is an Ingress?
-Ingress exposes HTTP and HTTPS routes into the cluster.
-
-## 85. What is an Ingress Controller?
-An Ingress Controller implements the Ingress resource and handles routing.
-
-## 86. What is Gateway API?
-Gateway API is a newer and more expressive networking API than Ingress.
-
-## 87. What is Istio?
-Istio is a service mesh that adds traffic management, security, and observability.
-
-## 88. What is a service mesh?
-A service mesh manages service-to-service communication using infrastructure components.
-
-## 89. What is the difference between requests and limits?
-Requests are guaranteed scheduling resources; limits are the maximum allowed.
-
-## 90. What happens if a container exceeds its memory limit?
-It is usually killed by the kernel or runtime and may restart.
-
-## 91. What is CrashLoopBackOff?
-It means a container keeps crashing and restarting with backoff delay.
-
-## 92. What is ImagePullBackOff?
-It means Kubernetes cannot pull the container image.
-
-## 93. What does Pending mean for a Pod?
-The Pod is waiting to be scheduled or to get required resources.
-
-## 94. What is OOMKilled?
-The container was killed because it exceeded memory usage.
-
-## 95. How do you inspect a Pod?
-Use kubectl describe pod and kubectl logs to inspect status and logs.
-
-## 96. How do you inspect a Deployment rollout?
-Use kubectl rollout status and kubectl describe deployment.
-
-## 97. How do you check endpoints of a Service?
-Use kubectl get endpoints or kubectl describe service.
-
-## 98. How do you apply a manifest?
-Use kubectl apply -f <file>.
-
-## 99. How do you delete a resource?
-Use kubectl delete -f <file> or kubectl delete <type> <name>.
-
-## 100. What is the most important Kubernetes habit for interviews?
-Understand the core objects, how they connect, and how to debug them with kubectl.
+## 100. What is egress traffic?
+Egress traffic is outgoing traffic from a Pod.
