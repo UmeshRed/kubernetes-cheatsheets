@@ -1,0 +1,15 @@
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: bookinfo
+spec:
+  hosts:
+    - bookinfo.example.com
+  gateways:
+    - bookinfo-gateway
+  http:
+    - route:
+        - destination:
+            host: bookinfo
+            port:
+              number: 80
