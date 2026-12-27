@@ -1,78 +1,303 @@
 # Kubernetes Interview Questions — Part 1
 
-A starter bank of 250 Kubernetes interview questions.
+A practical bank of 100 Kubernetes interview questions with short answers.
 
-## Pods
-1. What are Pods? 2. Why are Pods important? 3. When should you use Pods? 4. When should you avoid Pods? 5. How do Pods work? 6. How do you configure Pods? 7. How do you troubleshoot Pods? 8. What is the most common failure mode of Pods? 9. How do Pods affect reliability, scaling, or scheduling? 10. What is the difference between Pods and a closely related concept?
+## 1. What is Kubernetes?
+Kubernetes is an open-source container orchestration platform that automates deployment, scaling, and management of containerized applications.
 
-## Deployments
-11. What are Deployments? 12. Why are Deployments important? 13. When should you use Deployments? 14. When should you avoid Deployments? 15. How do Deployments work? 16. How do you configure Deployments? 17. How do you troubleshoot Deployments? 18. What is the most common failure mode of Deployments? 19. How do Deployments affect reliability, scaling, or scheduling? 20. What is the difference between Deployments and a closely related concept?
+## 2. Why was Kubernetes created?
+It was created to solve manual container management problems such as scaling, failover, service discovery, and rolling updates.
 
-## ReplicaSets
-21. What are ReplicaSets? 22. Why are ReplicaSets important? 23. When should you use ReplicaSets? 24. When should you avoid ReplicaSets? 25. How do ReplicaSets work? 26. How do you configure ReplicaSets? 27. How do you troubleshoot ReplicaSets? 28. What is the most common failure mode of ReplicaSets? 29. How do ReplicaSets affect reliability, scaling, or scheduling? 30. What is the difference between ReplicaSets and a closely related concept?
+## 3. What problem does Kubernetes solve?
+It helps teams run containers reliably across clusters with self-healing, scheduling, load balancing, and declarative management.
 
-## DaemonSets
-31. What are DaemonSets? 32. Why are DaemonSets important? 33. When should you use DaemonSets? 34. When should you avoid DaemonSets? 35. How do DaemonSets work? 36. How do you configure DaemonSets? 37. How do you troubleshoot DaemonSets? 38. What is the most common failure mode of DaemonSets? 39. How do DaemonSets affect reliability, scaling, or scheduling? 40. What is the difference between DaemonSets and a closely related concept?
+## 4. What is a cluster?
+A Kubernetes cluster is a set of machines that run containerized applications, including a control plane and worker nodes.
 
-## StatefulSets
-41. What are StatefulSets? 42. Why are StatefulSets important? 43. When should you use StatefulSets? 44. When should you avoid StatefulSets? 45. How do StatefulSets work? 46. How do you configure StatefulSets? 47. How do you troubleshoot StatefulSets? 48. What is the most common failure mode of StatefulSets? 49. How do StatefulSets affect reliability, scaling, or scheduling? 50. What is the difference between StatefulSets and a closely related concept?
+## 5. What is the control plane?
+The control plane manages the cluster and makes scheduling and lifecycle decisions for workloads.
 
-## Jobs
-51. What are Jobs? 52. Why are Jobs important? 53. When should you use Jobs? 54. When should you avoid Jobs? 55. How do Jobs work? 56. How do you configure Jobs? 57. How do you troubleshoot Jobs? 58. What is the most common failure mode of Jobs? 59. How do Jobs affect reliability, scaling, or scheduling? 60. What is the difference between Jobs and a closely related concept?
+## 6. What is a worker node?
+A worker node runs application Pods and the components needed to communicate with the control plane.
 
-## CronJobs
-61. What are CronJobs? 62. Why are CronJobs important? 63. When should you use CronJobs? 64. When should you avoid CronJobs? 65. How do CronJobs work? 66. How do you configure CronJobs? 67. How do you troubleshoot CronJobs? 68. What is the most common failure mode of CronJobs? 69. How do CronJobs affect reliability, scaling, or scheduling? 70. What is the difference between CronJobs and a closely related concept?
+## 7. What is etcd?
+etcd is Kubernetes’ distributed key-value store used to keep cluster state.
 
-## Namespaces
-71. What are Namespaces? 72. Why are Namespaces important? 73. When should you use Namespaces? 74. When should you avoid Namespaces? 75. How do Namespaces work? 76. How do you configure Namespaces? 77. How do you troubleshoot Namespaces? 78. What is the most common failure mode of Namespaces? 79. How do Namespaces affect reliability, scaling, or scheduling? 80. What is the difference between Namespaces and a closely related concept?
+## 8. What is kube-apiserver?
+The API server exposes the Kubernetes API and is the front door for all cluster operations.
 
-## Services
-81. What are Services? 82. Why are Services important? 83. When should you use Services? 84. When should you avoid Services? 85. How do Services work? 86. How do you configure Services? 87. How do you troubleshoot Services? 88. What is the most common failure mode of Services? 89. How do Services affect reliability, scaling, or scheduling? 90. What is the difference between Services and a closely related concept?
+## 9. What is kube-scheduler?
+The scheduler assigns Pods to nodes based on resource availability and constraints.
 
-## Ingress
-91. What are Ingresses? 92. Why are Ingresses important? 93. When should you use Ingresses? 94. When should you avoid Ingresses? 95. How do Ingresses work? 96. How do you configure Ingresses? 97. How do you troubleshoot Ingresses? 98. What is the most common failure mode of Ingresses? 99. How do Ingresses affect reliability, scaling, or scheduling? 100. What is the difference between Ingresses and a closely related concept?
+## 10. What is kube-controller-manager?
+It runs controllers that reconcile desired and current cluster state.
 
-## NetworkPolicies
-101. What are NetworkPolicies? 102. Why are NetworkPolicies important? 103. When should you use NetworkPolicies? 104. When should you avoid NetworkPolicies? 105. How do NetworkPolicies work? 106. How do you configure NetworkPolicies? 107. How do you troubleshoot NetworkPolicies? 108. What is the most common failure mode of NetworkPolicies? 109. How do NetworkPolicies affect reliability, scaling, or scheduling? 110. What is the difference between NetworkPolicies and a closely related concept?
+## 11. What is a Pod?
+A Pod is the smallest deployable unit in Kubernetes and usually contains one container or tightly related containers.
 
-## ConfigMaps
-111. What are ConfigMaps? 112. Why are ConfigMaps important? 113. When should you use ConfigMaps? 114. When should you avoid ConfigMaps? 115. How do ConfigMaps work? 116. How do you configure ConfigMaps? 117. How do you troubleshoot ConfigMaps? 118. What is the most common failure mode of ConfigMaps? 119. How do ConfigMaps affect reliability, scaling, or scheduling? 120. What is the difference between ConfigMaps and a closely related concept?
+## 12. Why is a Pod not the same as a container?
+A Pod is a shared execution environment for one or more containers, including networking and storage.
 
-## Secrets
-121. What are Secrets? 122. Why are Secrets important? 123. When should you use Secrets? 124. When should you avoid Secrets? 125. How do Secrets work? 126. How do you configure Secrets? 127. How do you troubleshoot Secrets? 128. What is the most common failure mode of Secrets? 129. How do Secrets affect reliability, scaling, or scheduling? 130. What is the difference between Secrets and a closely related concept?
+## 13. What is a Deployment?
+A Deployment manages stateless Pods and provides rolling updates and rollback.
 
-## Volumes
-131. What are Volumes? 132. Why are Volumes important? 133. When should you use Volumes? 134. When should you avoid Volumes? 135. How do Volumes work? 136. How do you configure Volumes? 137. How do you troubleshoot Volumes? 138. What is the most common failure mode of Volumes? 139. How do Volumes affect reliability, scaling, or scheduling? 140. What is the difference between Volumes and a closely related concept?
+## 14. Why use a Deployment?
+It keeps the desired number of replicas running and handles updates safely.
 
-## PersistentVolumes
-141. What are PersistentVolumes? 142. Why are PersistentVolumes important? 143. When should you use PersistentVolumes? 144. When should you avoid PersistentVolumes? 145. How do PersistentVolumes work? 146. How do you configure PersistentVolumes? 147. How do you troubleshoot PersistentVolumes? 148. What is the most common failure mode of PersistentVolumes? 149. How do PersistentVolumes affect reliability, scaling, or scheduling? 150. What is the difference between PersistentVolumes and a closely related concept?
+## 15. What is a ReplicaSet?
+A ReplicaSet ensures that a specified number of Pod replicas are running.
 
-## PersistentVolumeClaims
-151. What are PersistentVolumeClaims? 152. Why are PersistentVolumeClaims important? 153. When should you use PersistentVolumeClaims? 154. When should you avoid PersistentVolumeClaims? 155. How do PersistentVolumeClaims work? 156. How do you configure PersistentVolumeClaims? 157. How do you troubleshoot PersistentVolumeClaims? 158. What is the most common failure mode of PersistentVolumeClaims? 159. How do PersistentVolumeClaims affect reliability, scaling, or scheduling? 160. What is the difference between PersistentVolumeClaims and a closely related concept?
+## 16. How is a Deployment related to a ReplicaSet?
+A Deployment creates and manages ReplicaSets for rollout and rollback.
 
-## StorageClasses
-161. What are StorageClasses? 162. Why are StorageClasses important? 163. When should you use StorageClasses? 164. When should you avoid StorageClasses? 165. How do StorageClasses work? 166. How do you configure StorageClasses? 167. How do you troubleshoot StorageClasses? 168. What is the most common failure mode of StorageClasses? 169. How do StorageClasses affect reliability, scaling, or scheduling? 170. What is the difference between StorageClasses and a closely related concept?
+## 17. What is a StatefulSet?
+A StatefulSet manages stateful applications with stable network identity and ordered rollout.
 
-## RBAC
-171. What is RBAC? 172. Why is RBAC important? 173. When should you use RBAC? 174. When should you avoid RBAC? 175. How does RBAC work? 176. How do you configure RBAC? 177. How do you troubleshoot RBAC? 178. What is the most common failure mode of RBAC? 179. How does RBAC affect reliability, scaling, or scheduling? 180. What is the difference between RBAC and a closely related concept?
+## 18. What is a DaemonSet?
+A DaemonSet ensures one Pod runs on selected nodes, often for logging or monitoring agents.
 
-## ServiceAccounts
-181. What are ServiceAccounts? 182. Why are ServiceAccounts important? 183. When should you use ServiceAccounts? 184. When should you avoid ServiceAccounts? 185. How do ServiceAccounts work? 186. How do you configure ServiceAccounts? 187. How do you troubleshoot ServiceAccounts? 188. What is the most common failure mode of ServiceAccounts? 189. How do ServiceAccounts affect reliability, scaling, or scheduling? 190. What is the difference between ServiceAccounts and a closely related concept?
+## 19. What is a Job?
+A Job runs a task to completion and is useful for one-time batch workloads.
 
-## SecurityContext
-191. What is SecurityContext? 192. Why is SecurityContext important? 193. When should you use SecurityContext? 194. When should you avoid SecurityContext? 195. How does SecurityContext work? 196. How do you configure SecurityContext? 197. How do you troubleshoot SecurityContext? 198. What is the most common failure mode of SecurityContext? 199. How does SecurityContext affect reliability, scaling, or scheduling? 200. What is the difference between SecurityContext and a closely related concept?
+## 20. What is a CronJob?
+A CronJob runs Jobs on a schedule like a cron expression.
 
-## Scheduling
-201. What is Scheduling in Kubernetes? 202. Why is Scheduling important? 203. When should you use Scheduling features? 204. When should you avoid Scheduling features? 205. How does Scheduling work? 206. How do you configure Scheduling rules? 207. How do you troubleshoot Scheduling? 208. What is the most common failure mode of Scheduling? 209. How does Scheduling affect reliability, scaling, or scheduling? 210. What is the difference between Scheduling and a closely related concept?
+## 21. What is a Namespace?
+A Namespace is a logical partition inside a cluster used to organize and isolate resources.
 
-## Autoscaling
-211. What is Autoscaling in Kubernetes? 212. Why is Autoscaling important? 213. When should you use Autoscaling? 214. When should you avoid Autoscaling? 215. How does Autoscaling work? 216. How do you configure Autoscaling? 217. How do you troubleshoot Autoscaling? 218. What is the most common failure mode of Autoscaling? 219. How does Autoscaling affect reliability, scaling, or scheduling? 220. What is the difference between Autoscaling and a closely related concept?
+## 22. Why use namespaces?
+They help with multi-tenancy, access control, and resource organization.
 
-## HPA
-221. What is HPA? 222. Why is HPA important? 223. When should you use HPA? 224. When should you avoid HPA? 225. How does HPA work? 226. How do you configure HPA? 227. How do you troubleshoot HPA? 228. What is the most common failure mode of HPA? 229. How does HPA affect reliability, scaling, or scheduling? 230. What is the difference between HPA and a closely related concept?
+## 23. What is a Service?
+A Service provides a stable network endpoint for a set of Pods.
 
-## VPA
-231. What is VPA? 232. Why is VPA important? 233. When should you use VPA? 234. When should you avoid VPA? 235. How does VPA work? 236. How do you configure VPA? 237. How do you troubleshoot VPA? 238. What is the most common failure mode of VPA? 239. How does VPA affect reliability, scaling, or scheduling? 240. What is the difference between VPA and a closely related concept?
+## 24. Why do Pods need Services?
+Pod IPs can change; a Service gives clients a stable way to reach them.
 
-## Cluster Autoscaler
-241. What is Cluster Autoscaler? 242. Why is Cluster Autoscaler important? 243. When should you use Cluster Autoscaler? 244. When should you avoid Cluster Autoscaler? 245. How does Cluster Autoscaler work? 246. How do you configure Cluster Autoscaler? 247. How do you troubleshoot Cluster Autoscaler? 248. What is the most common failure mode of Cluster Autoscaler? 249. How does Cluster Autoscaler affect reliability, scaling, or scheduling? 250. What is the difference between Cluster Autoscaler and a closely related concept?
+## 25. What is ClusterIP?
+ClusterIP exposes a Service only inside the cluster.
+
+## 26. What is NodePort?
+NodePort exposes a Service on a port of every node.
+
+## 27. What is LoadBalancer?
+LoadBalancer exposes a Service through an external cloud load balancer.
+
+## 28. What is a headless Service?
+A headless Service has no cluster IP and is often used for StatefulSets and direct Pod discovery.
+
+## 29. What is a label?
+A label is a key-value pair used to organize and select Kubernetes objects.
+
+## 30. What is a selector?
+A selector matches resources based on labels.
+
+## 31. Why are labels important?
+They let controllers and Services find and manage the right resources.
+
+## 32. What is a ConfigMap?
+A ConfigMap stores non-sensitive configuration data.
+
+## 33. What is a Secret?
+A Secret stores sensitive data such as passwords or tokens.
+
+## 34. How is a Secret different from a ConfigMap?
+Secrets are intended for sensitive values and are handled differently from plain configuration.
+
+## 35. What is a Volume?
+A Volume is storage attached to a Pod for sharing data between containers or persisting data during Pod lifetime.
+
+## 36. What is emptyDir?
+emptyDir is a temporary volume that lives as long as the Pod exists.
+
+## 37. What is hostPath?
+hostPath mounts a file or directory from the node into a Pod.
+
+## 38. What is a PersistentVolume?
+A PersistentVolume is cluster storage provisioned for use by Pods.
+
+## 39. What is a PersistentVolumeClaim?
+A PVC is a request for storage by a user or application.
+
+## 40. What is a StorageClass?
+A StorageClass defines storage provisioning parameters and dynamic provisioning behavior.
+
+## 41. What is RBAC?
+RBAC controls who can perform which actions on which resources.
+
+## 42. What is a Role?
+A Role grants permissions within a Namespace.
+
+## 43. What is a ClusterRole?
+A ClusterRole grants permissions across the cluster.
+
+## 44. What is a RoleBinding?
+A RoleBinding attaches a Role to users, groups, or ServiceAccounts in a Namespace.
+
+## 45. What is a ClusterRoleBinding?
+A ClusterRoleBinding attaches a ClusterRole at cluster scope.
+
+## 46. What is a ServiceAccount?
+A ServiceAccount gives Pods an identity for API access.
+
+## 47. What is a securityContext?
+securityContext defines security settings for a Pod or container, such as user ID and privilege level.
+
+## 48. Why use runAsNonRoot?
+It helps prevent containers from running as root, improving security.
+
+## 49. What is a liveness probe?
+A liveness probe checks whether a container is alive and should be restarted if unhealthy.
+
+## 50. What is a readiness probe?
+A readiness probe checks whether a container is ready to receive traffic.
+
+## 51. What is a startup probe?
+A startup probe gives slow-starting containers extra time before liveness checks begin.
+
+## 52. What is a taint?
+A taint repels Pods from a node unless they tolerate it.
+
+## 53. What is a toleration?
+A toleration allows a Pod to be scheduled onto a tainted node.
+
+## 54. What is nodeSelector?
+nodeSelector places a Pod on a node that matches labels.
+
+## 55. What is nodeAffinity?
+nodeAffinity gives more flexible scheduling rules than nodeSelector.
+
+## 56. What is podAffinity?
+podAffinity tries to place Pods near other Pods with matching labels.
+
+## 57. What is podAntiAffinity?
+podAntiAffinity tries to keep matching Pods apart.
+
+## 58. What is a PriorityClass?
+A PriorityClass assigns scheduling priority to Pods.
+
+## 59. What is HPA?
+Horizontal Pod Autoscaler changes the number of Pod replicas based on metrics.
+
+## 60. What is VPA?
+Vertical Pod Autoscaler changes CPU and memory recommendations or requests.
+
+## 61. What is Cluster Autoscaler?
+Cluster Autoscaler adds or removes nodes when the cluster lacks capacity or has extra unused nodes.
+
+## 62. What is Karpenter?
+Karpenter is a node provisioning system that dynamically launches right-sized nodes for pending Pods.
+
+## 63. What is a NetworkPolicy?
+A NetworkPolicy controls traffic flow to and from Pods.
+
+## 64. What happens without a NetworkPolicy?
+Pods usually communicate freely unless the CNI plugin enforces policies.
+
+## 65. What is DNS in Kubernetes?
+DNS lets Pods resolve Services and other cluster names using a cluster DNS system.
+
+## 66. What is CoreDNS?
+CoreDNS is the default DNS server used in many Kubernetes clusters.
+
+## 67. What is kube-proxy?
+kube-proxy helps implement Service networking by routing traffic to Pod endpoints.
+
+## 68. What is a CNI plugin?
+A CNI plugin provides Pod networking for the cluster.
+
+## 69. What is a sidecar container?
+A sidecar is a helper container that runs alongside the main application container in the same Pod.
+
+## 70. What is an init container?
+An init container runs before app containers start and performs setup work.
+
+## 71. What is a rolling update?
+A rolling update gradually replaces old Pods with new ones.
+
+## 72. What is a rollback?
+A rollback returns a workload to a previous version after a bad release.
+
+## 73. What is a canary deployment?
+A canary deployment exposes a new version to a small part of traffic first.
+
+## 74. What is a blue-green deployment?
+Blue-green uses two environments and switches traffic from one to the other.
+
+## 75. What is a PodDisruptionBudget?
+A PDB limits how many Pods can be voluntarily disrupted at once.
+
+## 76. What is a finalizer?
+A finalizer blocks deletion until cleanup logic runs.
+
+## 77. What is a Helm chart?
+A Helm chart packages Kubernetes manifests for reusable deployment.
+
+## 78. What is the benefit of Helm?
+Helm makes packaging, versioning, and parameterizing manifests easier.
+
+## 79. What is Prometheus used for?
+Prometheus scrapes and stores metrics for monitoring and alerting.
+
+## 80. What is Grafana used for?
+Grafana visualizes metrics and dashboards.
+
+## 81. What is a ServiceMonitor?
+A ServiceMonitor tells Prometheus Operator how to discover and scrape a Service.
+
+## 82. What is a PodMonitor?
+A PodMonitor tells Prometheus Operator how to discover and scrape Pods directly.
+
+## 83. What is a PrometheusRule?
+A PrometheusRule defines recording and alerting rules.
+
+## 84. What is an Ingress?
+Ingress exposes HTTP and HTTPS routes into the cluster.
+
+## 85. What is an Ingress Controller?
+An Ingress Controller implements the Ingress resource and handles routing.
+
+## 86. What is Gateway API?
+Gateway API is a newer and more expressive networking API than Ingress.
+
+## 87. What is Istio?
+Istio is a service mesh that adds traffic management, security, and observability.
+
+## 88. What is a service mesh?
+A service mesh manages service-to-service communication using infrastructure components.
+
+## 89. What is the difference between requests and limits?
+Requests are guaranteed scheduling resources; limits are the maximum allowed.
+
+## 90. What happens if a container exceeds its memory limit?
+It is usually killed by the kernel or runtime and may restart.
+
+## 91. What is CrashLoopBackOff?
+It means a container keeps crashing and restarting with backoff delay.
+
+## 92. What is ImagePullBackOff?
+It means Kubernetes cannot pull the container image.
+
+## 93. What does Pending mean for a Pod?
+The Pod is waiting to be scheduled or to get required resources.
+
+## 94. What is OOMKilled?
+The container was killed because it exceeded memory usage.
+
+## 95. How do you inspect a Pod?
+Use kubectl describe pod and kubectl logs to inspect status and logs.
+
+## 96. How do you inspect a Deployment rollout?
+Use kubectl rollout status and kubectl describe deployment.
+
+## 97. How do you check endpoints of a Service?
+Use kubectl get endpoints or kubectl describe service.
+
+## 98. How do you apply a manifest?
+Use kubectl apply -f <file>.
+
+## 99. How do you delete a resource?
+Use kubectl delete -f <file> or kubectl delete <type> <name>.
+
+## 100. What is the most important Kubernetes habit for interviews?
+Understand the core objects, how they connect, and how to debug them with kubectl.
