@@ -1,0 +1,14 @@
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-bookinfo
+spec:
+  selector:
+    matchLabels:
+      app: bookinfo
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            namespaces:
+              - default
