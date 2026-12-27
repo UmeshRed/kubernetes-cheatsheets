@@ -1,0 +1,6 @@
+apiVersion: v2
+name: sample-app
+description: A basic Helm chart example for Kubernetes cheat sheets
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
