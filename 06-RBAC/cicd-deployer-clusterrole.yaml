@@ -1,0 +1,24 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cicd-deployer
+rules:
+  - apiGroups: ["apps"]
+    resources:
+      - deployments
+    verbs:
+      - get
+      - list
+      - create
+      - update
+      - patch
+  - apiGroups: [""]
+    resources:
+      - services
+      - configmaps
+    verbs:
+      - get
+      - list
+      - create
+      - update
+      - patch
